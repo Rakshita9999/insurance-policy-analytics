@@ -1,0 +1,31 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temp / lock files
+~$*
+*.tmp
+*.bak
+
+# Power BI local state (keep the .pbix itself)
+.pbi/
+*.pbix.bak
+
+# Tableau temp extracts
+**/TableauTemp/
+*.hyper.tmp
+
+# MySQL dumps and credentials
+*.dump
+.env
+*.cnf
+
+# Editors
+.vscode/
+.idea/
+
+# Python (if you add notebooks later)
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
