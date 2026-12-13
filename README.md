@@ -2,7 +2,7 @@
 
 # 🛡️ Insurance Policy Analytics
 
-**21 business KPI questions answered in MySQL, then delivered through Excel, Power BI and Tableau**
+**Business insights solved using MySQL, Excel, Power BI and Tableau**
 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white)
@@ -18,7 +18,7 @@
 
 ## 📌 Overview
 
-An insurer needs to know who its customers are, which policies are still earning premium, how premium is trending and when policies come up for renewal. This project answers **21 KPI questions** across **5 relational tables (5,000 rows each)** and presents the answers in three BI tools with matching definitions.
+An insurer needs to know who its customers are, which policies are still earning premium, how premium is trending and when policies come up for renewal. This project analyzes insurance policy data to uncover customer, policy, premium, claim and renewal insights using SQL, Excel, Power BI and Tableau.
 
 > ⚠️ The dataset appears synthetic. Findings illustrate analytical method, not real insurer performance.
 
@@ -46,7 +46,7 @@ Coverage window: policies start 2014 to 2024; payments run Dec 2021 to Dec 2024.
 ```mermaid
 flowchart LR
     A[Raw data<br/>5 tables] --> B[Data checks<br/>Excel Data_checks sheet]
-    B --> C[MySQL<br/>21 KPI queries]
+    B --> C[MySQL<br/>Business Analysis]
     B --> D[Excel<br/>KPI_Calc + Pivots + Dashboard]
     C --> E[Power BI<br/>25 pages, 59 visuals]
     D --> E
@@ -59,7 +59,7 @@ flowchart LR
 
 | Tool | Used for |
 |---|---|
-| MySQL 8 | 21 KPI queries: joins, `CASE` bucketing, CTEs, `LAG()` window function |
+| MySQL 8 | Data extraction, cleaning, joins, CTEs, window functions and business analysis: joins, `CASE` bucketing, CTEs, `LAG()` window function |
 | Excel | `KPI_Calc` (answers + logic), `Pivots`, `Data_checks`, one-page `Dashboard` |
 | Power BI | 25 report pages (KPI-question pages, extra chart pages and a combined `Dashboard`), 5 slicers, KPI cards, trend and distribution charts |
 | Tableau | 23 worksheets with calculated fields for age groups, active %, growth rate and growth range |
