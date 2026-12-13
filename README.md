@@ -180,7 +180,7 @@ SQL (joins, CTEs, window functions) · KPI definition · data validation · cust
 ## 👩‍💻 Author
 
 **Rakshita**, Data Analyst, Bangalore
-[LinkedIn](https://www.linkedin.com/in/YOUR-HANDLE) · [GitHub](https://github.com/YOUR-USERNAME) · [Portfolio](#)
+[LinkedIn](www.linkedin.com/in/rakshita-ingalagi-861712272) · [GitHub](https://github.com/YOUR-USERNAME) · [Portfolio](#)
 
 ## 📄 License
 
