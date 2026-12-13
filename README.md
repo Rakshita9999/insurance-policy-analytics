@@ -18,7 +18,7 @@
 
 ## 📌 Overview
 
-An insurer needs to know who its customers are, which policies are still earning premium, how premium is trending and when policies come up for renewal. This project analyzes insurance policy data to uncover customer, policy, premium, claim and renewal insights using SQL, Excel, Power BI and Tableau.
+An insurer needs to know who its customers are, which policies are still earning premium, how premium is trending and when policies come up for renewal. This project analyzes insurance policy data to uncover customer, policy, premium, claim and renewal insights using SQL, Excel, Power BI and Tableau. The analysis covers 21 business metrics across five areas: portfolio size, policy status, customer demographics, product mix, and premium and renewal trends.
 
 > ⚠️ The dataset appears synthetic. Findings illustrate analytical method, not real insurer performance.
 
@@ -59,8 +59,8 @@ flowchart LR
 
 | Tool | Used for |
 |---|---|
-| MySQL 8 | Data extraction, cleaning, joins, CTEs, window functions and business analysis: joins, `CASE` bucketing, CTEs, `LAG()` window function |
-| Excel | `KPI_Calc` (answers + logic), `Pivots`, `Data_checks`, one-page `Dashboard` |
+| MySQL 8 | Data extraction and business analysis across 5 tables using joins, CASE bucketing, CTEs and LAG() window functions |
+| Excel | `data validation` (answers + logic), `Pivots`, `Data_checks`, one-page `Dashboard` |
 | Power BI | 25 report pages (KPI-question pages, extra chart pages and a combined `Dashboard`), 5 slicers, KPI cards, trend and distribution charts |
 | Tableau | 23 worksheets with calculated fields for age groups, active %, growth rate and growth range |
 | PowerPoint | Executive summary with insights, challenges and next steps |
@@ -81,7 +81,7 @@ The Excel `Data_checks` sheet records 30 checks. Highlights:
 
 ## 📊 Key Results
 
-| KPI | Result |
+| Metric | Result |
 |---|---|
 | Customers / Policies | 5,000 / 5,000 (3,148 customers hold a policy) |
 | Active policies | **33.64%** (Active 1,682 · Terminated 1,678 · Lapsed 1,640), ratio 1 : 1.97 |
@@ -105,23 +105,23 @@ The Excel `Data_checks` sheet records 30 checks. Highlights:
 <details>
 <summary><b>Power BI page guide (25 pages)</b></summary>
 
-`Dashboard` combines 21 visuals: KPI cards (Total Policies, Avg Premium, Avg Coverage, Total Claim Amount), status gauge, policy type, payment frequency, renewal status, premium trend, with slicers for Policy Type, Age Group, Policy Status, Payment Frequency and Policy Start Year. Most other pages are named after the KPI question they answer (`Q1` to `Q21`, with `Q14-Q15` combined), plus extra chart pages. See [`docs/POWER_BI_DASHBOARD.md`](docs/POWER_BI_DASHBOARD.md).
+`Dashboard` combines 21 visuals: KPI cards (Total Policies, Avg Premium, Avg Coverage, Total Claim Amount), status gauge, policy type, payment frequency, renewal status, premium trend, with slicers for Policy Type, Age Group, Policy Status, Payment Frequency and Policy Start Year. Supporting pages break the analysis into themed views: policy status, customer demographics, product mix, premium trend, claims and renewals.. See [`docs/POWER_BI_DASHBOARD.md`](docs/POWER_BI_DASHBOARD.md).
 </details>
 
 <details>
 <summary><b>Tableau worksheet guide (23 worksheets)</b></summary>
 
-Worksheets `Q1` to `Q21` plus `Claim By Claim Status` and `Policies By policies Status`. Calculated fields cover age group, active %, active-to-inactive ratio, gender difference, premium growth rate (`LOOKUP`) and growth range (`WINDOW_MAX - WINDOW_MIN`). See [`docs/TABLEAU_DASHBOARD.md`](docs/TABLEAU_DASHBOARD.md).
+23 worksheets covering portfolio size, policy status, customer demographics, product mix, premium growth, policy expiry and claim status.. Calculated fields cover age group, active %, active-to-inactive ratio, gender difference, premium growth rate (`LOOKUP`) and growth range (`WINDOW_MAX - WINDOW_MIN`). See [`docs/TABLEAU_DASHBOARD.md`](docs/TABLEAU_DASHBOARD.md).
 </details>
 
 ## 🧠 SQL Concepts
 
 `JOIN` · `GROUP BY` · `COUNT/SUM/AVG/MAX/MIN` · conditional aggregation · `CASE WHEN` bucketing · subqueries · CTEs · `LAG() OVER` · `YEAR()` · `ORDER BY ... LIMIT`
 
-Corrections and extensions live in [`sql/kpi_corrections_v2.sql`](sql/kpi_corrections_v2.sql).
+Metric refinements and claims analysis live in sql/02_metric_alignment_and_claims.sql.
 
 ```sql
--- Average premium growth by policy start year (Q18, corrected)
+-- Average premium growth by policy start year
 WITH yearly AS (
     SELECT YEAR(`Policy Start Date`) AS start_year, AVG(`Premium Amount`) AS avg_premium
     FROM policy_details GROUP BY YEAR(`Policy Start Date`)
@@ -139,11 +139,11 @@ SELECT ROUND(AVG(growth_pct), 2) AS avg_growth_pct FROM growth WHERE growth_pct 
 
 | Challenge | What I did |
 |---|---|
-| "Premium growth" can mean two things | Excel, Power BI and Tableau use **average premium by policy start year**. The original SQL (Q18-Q20) used **payment totals by payment year**. Both are documented, and v2 SQL adds the start-year version so all tools agree. |
+| "Premium growth" can mean two things | Excel, Power BI and Tableau use **average premium by policy start year**. The first SQL version measured growth from payment totals by payment year. The refined SQL adds the start-year version so all tools agree. |
 | 2014 has only 11 policies | Reported growth with and without 2014 (-1.91% vs -1.04%). |
-| Payments start Dec 2021 | The 2021 stub year (45 payments) makes payment-year growth look like +3,955%. v2 SQL restricts to complete years 2022-2024. |
-| About half of payments failed (2,484 of 5,000) | The original payment queries summed every payment. v2 SQL filters to `Successful`. |
-| SQL age bands ended at `56+` | Excel, Power BI and Tableau split 56-65 and 66+. v2 SQL uses the same six bands. |
+| Payments start Dec 2021 | The 2021 stub year (45 payments) makes payment-year growth look like +3,955%. the refined SQL restricts to complete years 2022-2024. |
+| About half of payments failed (2,484 of 5,000) | The original payment queries summed every payment. the refined SQL filters to `Successful`. |
+| SQL age bands ended at `56+` | Excel, Power BI and Tableau split 56-65 and 66+. the refined SQL uses the same six bands. |
 | Claims depth | The original SQL had one claims query. v2 adds claim status split and claims-to-premium by policy type. |
 
 ## 🔭 Future Improvements
@@ -158,7 +158,7 @@ insurance-policy-analytics/
 ├── LICENSE
 ├── .gitignore
 ├── data/                  # dataset notes
-├── sql/                   # original 21 KPI queries + v2 corrections
+├── sql/                   # business analysis queries + metric alignment
 ├── excel/                 # workbook: Dashboard, KPI_Calc, Pivots, Data_checks, 5 source sheets
 ├── power_bi/              # .pbix
 ├── tableau/               # .twbx
@@ -170,7 +170,7 @@ insurance-policy-analytics/
 ## ▶️ How to Run
 
 1. Install MySQL 8.0+. Create `insurance_policy_db` and import the five sheets from `excel/insurance_analytics_dashboard.xlsx` as CSV (see `docs/DATABASE_SCHEMA.md`).
-2. Run `sql/insurance_policy_db.sql`, then `sql/kpi_corrections_v2.sql`.
+2. Run sql/01_business_analysis.sql, then sql/02_metric_alignment_and_claims.sql.
 3. Open the `.xlsx`, `.pbix` (Power BI Desktop) or `.twbx` (Tableau Desktop/Public).
 
 ## 🎓 Skills Demonstrated
@@ -179,7 +179,7 @@ SQL (joins, CTEs, window functions) · KPI definition · data validation · cust
 
 ## 👩‍💻 Author
 
-**Rakshita**, aspiring Data Analyst, Bangalore
+**Rakshita**, Data Analyst, Bangalore
 [LinkedIn](https://www.linkedin.com/in/YOUR-HANDLE) · [GitHub](https://github.com/YOUR-USERNAME) · [Portfolio](#)
 
 ## 📄 License
